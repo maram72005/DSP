@@ -1,4 +1,6 @@
 D:/Users/user/Desktop/tp dsp/Template_TP_DSP/Template_TP_DSP/Drivers/CMSIS/Include/core_cm7.h:2073:22:SCB_EnableICache	4	static,ignoring_inline_asm
 D:/Users/user/Desktop/tp dsp/Template_TP_DSP/Template_TP_DSP/Drivers/CMSIS/Include/core_cm7.h:2123:22:SCB_EnableDCache	24	static,ignoring_inline_asm
-../Src/main.c:38:6:passThrough	8	static
-../Src/main.c:77:5:main	8	static
+../Src/main.c:39:6:FIR_echo	4	static
+../Src/main.c:44:6:IIR_reverb	4	static
+../Src/main.c:53:6:passThrough	8	static
+../Src/main.c:83:5:main	8	static

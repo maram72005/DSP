@@ -35,6 +35,21 @@ uint32_t G = 0.5;
 
 void passThrough(void);
 
+
+void FIR_echo(void){
+	echOutputLeft = bufferInputLeft[index]+ bufferInputLeft[index - 1]*G;
+	echOutputRight = bufferInputRight[index]+ bufferInputRight[index - 1]*G;
+}
+
+void IIR_reverb(void){
+	echOutputLeft = bufferInputLeft[index]+ bufferOutputLeft[index - 1]*G;
+	echOutputRight = bufferInputRight[index]+ bufferOutputRight[index - 1]*G;
+
+
+	bufferOutputRight[index] = echOutputRight;
+	bufferOutputLeft[index] = echOutputLeft;
+}
+
 void passThrough(void){
 	/* Reception des échantillons d'entrée */
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
@@ -46,19 +61,10 @@ void passThrough(void){
 	/*  Output = Input */
 
 
-	/* filtre FIR echo
-	echOutputLeft = bufferInputLeft[index]+ bufferInputLeft[index - 1]*G;
-	echOutputRight = bufferInputRight[index]+ bufferInputRight[index - 1]*G;
-	*/
-
-
-	echOutputLeft = bufferInputLeft[index]+ bufferOutputLeft[index - 1]*G;
-	echOutputRight = bufferInputRight[index]+ bufferOutputRight[index - 1]*G;
-
-
-	bufferOutputRight[index] = echOutputRight;
-	bufferOutputLeft[index] = echOutputLeft;
-
+	/* filtre FIR echo*/
+	//FIR_echo();
+	/* filtre iir reverb */
+	IIR_reverb();
 	/* viellissement circulaire*/
 
 	if (index == 1) {
