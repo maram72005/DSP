@@ -102,11 +102,12 @@ void notePlayClassic(uint32_t frequence,float duree){
 }
 void musicPlay(struct note musique[TAILLE_MUSIQUE]){
 
-	uint32_t duree = musique[index_musique].dureeNote;
-	uint32_t frequence = musique[index_musique].freqNote;
-	TIME_START;
-	notePlayClassic(frequence,duree);
-	TIME_STOP;
+
+	for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
+		uint32_t duree = musique[index_musique].dureeNote;
+		uint32_t frequence = musique[index_musique].freqNote;
+		notePlayClassic(frequence,duree);
+	}
 
 }
 
@@ -115,35 +116,7 @@ void passThrough(void){
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
 
-	/*  Output = Input */
-	//FIR_echo();
-	//IIR_reverb();
 
-
-	TIME_START;
-	notePlayClassic(200,0.3);
-	TIME_STOP;
-
-
-	//musicPlay(musique);
-
-
-	/* viellissement circulaire*/
-	if (index == 1) {
-		index =BUFFER_SIZE_INPUT - 1;
-	}
-	else {
-		index --;
-	}
-
-	/*
-	 if (index_musique == TAILLE_MUSIQUE -1) {
-		index =0;
-	}
-	else {
-		index ++;
-	}
-	*/
 	/* Envoi des échantillons de sortie */
 	HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
 	HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
@@ -160,7 +133,17 @@ int main(void)
 	while(1){
 
 
-		notePlayClassic(200, 5);
+		for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
+			float duree = musique[index_musique].dureeNote;
+			uint32_t frequence = musique[index_musique].freqNote;
+			notePlayClassic(frequence,duree);
+		}
+
+		/*
+		notePlayClassic(musique[0].freqNote, musique[0].dureeNote);
+		notePlayClassic(musique[1].freqNote, musique[1].dureeNote);
+		*/
+
 		//passThrough();
 
 
