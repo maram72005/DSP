@@ -1,9 +1,10 @@
 D:/Users/user/Desktop/tp dsp/Template_TP_DSP/Template_TP_DSP/Drivers/CMSIS/Include/core_cm7.h:2073:22:SCB_EnableICache	4	static,ignoring_inline_asm
 D:/Users/user/Desktop/tp dsp/Template_TP_DSP/Template_TP_DSP/Drivers/CMSIS/Include/core_cm7.h:2123:22:SCB_EnableDCache	24	static,ignoring_inline_asm
-../Src/main.c:44:6:FIR_echo	4	static
-../Src/main.c:51:6:IIR_reverb	4	static
-../Src/main.c:62:10:calculNbEchPeriod	16	static
-../Src/main.c:67:10:calculNbEchNote	16	static
-../Src/main.c:71:6:notePlayClassic	32	static
-../Src/main.c:79:6:passThrough	8	static
-../Src/main.c:104:5:main	8	static
+../Src/main.c:45:6:FIR_echo	4	static
+../Src/main.c:52:6:IIR_reverb	4	static
+../Src/main.c:63:10:calculNbEchPeriod	16	static
+../Src/main.c:68:10:calculNbEchNote	16	static
+../Src/main.c:72:6:notePlayClassic	32	static
+../Src/main.c:79:6:musicPlay	24	static
+../Src/main.c:89:6:passThrough	8	static
+../Src/main.c:129:5:main	8	static
