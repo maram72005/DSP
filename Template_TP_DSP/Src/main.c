@@ -31,7 +31,7 @@ int16_t echOutputRight = 0;
 int16_t echOutputLeft  = 0;
 
 uint32_t index = BUFFER_SIZE_INPUT - 1;
-uint32_t G = 1;
+uint32_t G = 0.5;
 
 void passThrough(void);
 
@@ -44,8 +44,20 @@ void passThrough(void){
 	bufferInputLeft[index] = echInputLeft;
 
 	/*  Output = Input */
+
+
+	/* filtre FIR echo
 	echOutputLeft = bufferInputLeft[index]+ bufferInputLeft[index - 1]*G;
 	echOutputRight = bufferInputRight[index]+ bufferInputRight[index - 1]*G;
+	*/
+
+
+	echOutputLeft = bufferInputLeft[index]+ bufferOutputLeft[index - 1]*G;
+	echOutputRight = bufferInputRight[index]+ bufferOutputRight[index - 1]*G;
+
+
+	bufferOutputRight[index] = echOutputRight;
+	bufferOutputLeft[index] = echOutputLeft;
 
 	/* viellissement circulaire*/
 
