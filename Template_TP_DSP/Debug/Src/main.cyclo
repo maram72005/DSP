@@ -4,7 +4,7 @@ D:/Users/user/Desktop/tp dsp/Template_TP_DSP/Template_TP_DSP/Drivers/CMSIS/Inclu
 ../Src/main.c:52:6:IIR_reverb	1
 ../Src/main.c:63:10:calculNbEchPeriod	1
 ../Src/main.c:68:10:calculNbEchNote	1
-../Src/main.c:72:6:notePlayClassic	1
-../Src/main.c:79:6:musicPlay	1
-../Src/main.c:89:6:passThrough	2
-../Src/main.c:129:5:main	1
+../Src/main.c:72:6:notePlayClassic	3
+../Src/main.c:103:6:musicPlay	1
+../Src/main.c:113:6:passThrough	2
+../Src/main.c:153:5:main	1

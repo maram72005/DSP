@@ -71,10 +71,34 @@ uint32_t calculNbEchNote(float duree){
 
 void notePlayClassic(uint32_t frequence,float duree){
 	uint32_t nbechperiod = calculNbEchPeriod(frequence);
-	//uint32_t nbechnote = calculNbEchNote(duree);
+	uint32_t nbechnote = calculNbEchNote(duree);
+	for (uint32_t index_note = 0; index_note < nbechnote; ++index_note) {
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
 
-	echOutputLeft = AMPLITUDE *sin((2*index*PI)/nbechperiod);
-	echOutputRight = AMPLITUDE *sin((2*index*PI)/nbechperiod);
+		echOutputLeft = AMPLITUDE *sin((2*index*PI)/nbechperiod);
+		echOutputRight = AMPLITUDE *sin((2*index*PI)/nbechperiod);
+
+		if (index == 1) {
+			index =BUFFER_SIZE_INPUT - 1;
+		}
+		else {
+			index --;
+		}
+
+		TIME_START;
+
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
+
+		TIME_STOP;
+	}
+
+
+
+
+
+
 }
 void musicPlay(struct note musique[TAILLE_MUSIQUE]){
 
@@ -134,7 +158,13 @@ int main(void)
 	BOARD_Init();
 
 	while(1){
-		passThrough();
+
+
+		notePlayClassic(200, 5);
+		//passThrough();
+
+
+
 
 
 	}
