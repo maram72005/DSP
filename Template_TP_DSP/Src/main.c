@@ -34,14 +34,23 @@ uint32_t index = BUFFER_SIZE_INPUT - 1;
 uint32_t G = 0.5;
 
 void passThrough(void);
+void FIR_echo(void);
+void IIR_reverb(void);
+uint32_t calculNbEchPeriod(uint32_t frequence);
+uint32_t calculNbEchNote(float duree);
+void notePlayClassic(uint32_t frequence,float duree);
 
 
 void FIR_echo(void){
+	bufferInputRight[index] = echInputRight ;
+	bufferInputLeft[index] = echInputLeft;
 	echOutputLeft = bufferInputLeft[index]+ bufferInputLeft[index - 1]*G;
 	echOutputRight = bufferInputRight[index]+ bufferInputRight[index - 1]*G;
 }
 
 void IIR_reverb(void){
+	bufferInputRight[index] = echInputRight ;
+	bufferInputLeft[index] = echInputLeft;
 	echOutputLeft = bufferInputLeft[index]+ bufferOutputLeft[index - 1]*G;
 	echOutputRight = bufferInputRight[index]+ bufferOutputRight[index - 1]*G;
 
@@ -50,23 +59,35 @@ void IIR_reverb(void){
 	bufferOutputLeft[index] = echOutputLeft;
 }
 
+uint32_t calculNbEchPeriod(uint32_t frequence){
+	return (AUDIOFREQ_16K / frequence);
+}
+
+
+uint32_t calculNbEchNote(float duree){
+	return (AUDIOFREQ_16K * duree);
+}
+
+void notePlayClassic(uint32_t frequence,float duree){
+	uint32_t nbechperiod = calculNbEchPeriod(frequence);
+	uint32_t nbechnote = calculNbEchNote(duree);
+
+	echOutputLeft = AMPLITUDE *sin((2*index*PI)/nbechperiod);
+	echOutputRight = AMPLITUDE *sin((2*index*PI)/nbechperiod);
+}
+
 void passThrough(void){
 	/* Reception des échantillons d'entrée */
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
 
-	bufferInputRight[index] = echInputRight ;
-	bufferInputLeft[index] = echInputLeft;
-
 	/*  Output = Input */
-
-
-	/* filtre FIR echo*/
 	//FIR_echo();
-	/* filtre iir reverb */
-	IIR_reverb();
+	//IIR_reverb();
+	TIME_START;
+	notePlayClassic(200,0.3);
+	TIME_STOP;
 	/* viellissement circulaire*/
-
 	if (index == 1) {
 		index =BUFFER_SIZE_INPUT - 1;
 	}
@@ -89,6 +110,8 @@ int main(void)
 
 	while(1){
 		passThrough();
+
+
 	}
 
 }
