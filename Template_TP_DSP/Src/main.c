@@ -110,6 +110,52 @@ void musicPlay(struct note musique[TAILLE_MUSIQUE]){
 
 }
 
+void initSinusTable(void){
+	for (uint32_t index_music = 0; index_music < BUFFER_SIZE_SINUS; ++index_music) {
+		sinusTable[index_music] = AMPLITUDE *sin((2*index_music*PI)/BUFFER_SIZE_SINUS);
+
+	}
+}
+
+void notePlayDDS(uint32_t frequence , float duree){
+
+	uint32_t saut = frequence;
+	uint32_t nbechnote = calculNbEchNote(duree);
+	uint32_t index_2 = 0;
+	for (uint32_t index_note = 0; index_note < nbechnote; ++index_note) {
+
+		//for (uint32_t index_2 = 0; index_2 < BUFFER_SIZE_SINUS;index_2= index_2+saut) {
+			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
+			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
+
+			if (index_2+saut >= BUFFER_SIZE_SINUS) {
+				index_2 = 0;
+			} else {
+				index_2 =  index_2+saut;
+			}
+
+			echOutputLeft = sinusTable[index_2];
+			TIME_START;
+			echOutputRight =sinusTable[index_2];
+			TIME_STOP;
+
+			HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
+			HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
+
+
+
+		//}
+	}
+}
+
+void musicPlayDDS(struct note musique[TAILLE_MUSIQUE]){
+	for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
+			float duree = musique[index_musique].dureeNote;
+			uint32_t frequence = musique[index_musique].freqNote;
+			notePlayDDS(frequence,duree);
+	}
+}
+
 void passThrough(void){
 	/* Reception des échantillons d'entrée */
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
@@ -128,18 +174,18 @@ int main(void)
 	SCB_EnableDCache();
 	HAL_Init();
 	BOARD_Init();
-
+	initSinusTable();
 	while(1){
 
 
-
+		/*
 		for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
 			float duree = musique[index_musique].dureeNote;
 			uint32_t frequence = musique[index_musique].freqNote;
 			notePlayClassic(frequence,duree);
-		}
-
-
+		}*/
+		musicPlayDDS(musique);
+		//notePlayDDS(1046,0.6);
 		/*
 		notePlayClassic(musique[0].freqNote, musique[0].dureeNote);
 		notePlayClassic(musique[1].freqNote, musique[1].dureeNote);
