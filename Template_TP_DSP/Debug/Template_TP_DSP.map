@@ -9570,7 +9570,7 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_macro   0x000289f7      0x376 ./Src/stm32f7xx_it.o
  .debug_macro   0x00028d6d      0x2ee ./Src/system_stm32f7xx.o
 
-.debug_line     0x00000000    0x22fed
+.debug_line     0x00000000    0x22ff1
  .debug_line    0x00000000     0x124b ./Drivers/BSP/Components/wm8994/wm8994.o
  .debug_line    0x0000124b      0xee4 ./Drivers/BSP/STM32746G-Discovery/stm32746g_discovery.o
  .debug_line    0x0000212f     0x1182 ./Drivers/BSP/STM32746G-Discovery/stm32746g_discovery_audio.o
@@ -9595,13 +9595,13 @@ LOAD C:/ST/STM32CubeIDE_1.16.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_line    0x00019fc5     0x1938 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_uart.o
  .debug_line    0x0001b8fd      0xfee ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_ll_fmc.o
  .debug_line    0x0001c8eb      0xd03 ./Src/lcd_start_page.o
- .debug_line    0x0001d5ee      0xf69 ./Src/main.o
- .debug_line    0x0001e557     0x14c7 ./Src/mx_init.o
- .debug_line    0x0001fa1e      0xb9f ./Src/peripheral.o
- .debug_line    0x000205bd     0x1171 ./Src/stm32f7xx_hal_msp.o
- .debug_line    0x0002172e      0xd9a ./Src/stm32f7xx_it.o
- .debug_line    0x000224c8      0xaaa ./Src/system_stm32f7xx.o
- .debug_line    0x00022f72       0x7b ./Startup/startup_stm32f746nghx.o
+ .debug_line    0x0001d5ee      0xf6d ./Src/main.o
+ .debug_line    0x0001e55b     0x14c7 ./Src/mx_init.o
+ .debug_line    0x0001fa22      0xb9f ./Src/peripheral.o
+ .debug_line    0x000205c1     0x1171 ./Src/stm32f7xx_hal_msp.o
+ .debug_line    0x00021732      0xd9a ./Src/stm32f7xx_it.o
+ .debug_line    0x000224cc      0xaaa ./Src/system_stm32f7xx.o
+ .debug_line    0x00022f76       0x7b ./Startup/startup_stm32f746nghx.o
 
 .debug_str      0x00000000    0xf7328
  .debug_str     0x00000000    0xf7328 ./Drivers/BSP/Components/wm8994/wm8994.o

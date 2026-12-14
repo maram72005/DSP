@@ -77,8 +77,9 @@ void notePlayClassic(uint32_t frequence,float duree){
 		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
 
 		echOutputLeft = AMPLITUDE *sin((2*index*PI)/nbechperiod);
+		TIME_START;
 		echOutputRight = AMPLITUDE *sin((2*index*PI)/nbechperiod);
-
+		TIME_STOP;
 		if (index == 1) {
 			index =BUFFER_SIZE_INPUT - 1;
 		}
@@ -86,12 +87,10 @@ void notePlayClassic(uint32_t frequence,float duree){
 			index --;
 		}
 
-		TIME_START;
 
 		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
 		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
 
-		TIME_STOP;
 	}
 
 
@@ -133,11 +132,13 @@ int main(void)
 	while(1){
 
 
+
 		for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
 			float duree = musique[index_musique].dureeNote;
 			uint32_t frequence = musique[index_musique].freqNote;
 			notePlayClassic(frequence,duree);
 		}
+
 
 		/*
 		notePlayClassic(musique[0].freqNote, musique[0].dureeNote);

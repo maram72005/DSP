@@ -37,15 +37,15 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  16 .debug_macro  0002905b  00000000  00000000  00038521  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00022fed  00000000  00000000  0006157c  2**0
+ 17 .debug_line   00022ff1  00000000  00000000  0006157c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    000f7328  00000000  00000000  00084569  2**0
+ 18 .debug_str    000f7328  00000000  00000000  0008456d  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  0017b891  2**0
+ 19 .comment      00000043  00000000  00000000  0017b895  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  000076a0  00000000  00000000  0017b8d4  2**2
+ 20 .debug_frame  000076a0  00000000  00000000  0017b8d8  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 00000066  00000000  00000000  00182f74  2**0
+ 21 .debug_line_str 00000066  00000000  00000000  00182f78  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -23247,90 +23247,88 @@ void notePlayClassic(uint32_t frequence,float duree){
  80092ec:	b21a      	sxth	r2, r3
  80092ee:	4b3c      	ldr	r3, [pc, #240]	@ (80093e0 <notePlayClassic+0x190>)
  80092f0:	801a      	strh	r2, [r3, #0]
+		TIME_START;
+ 80092f2:	2201      	movs	r2, #1
+ 80092f4:	2101      	movs	r1, #1
+ 80092f6:	483b      	ldr	r0, [pc, #236]	@ (80093e4 <notePlayClassic+0x194>)
+ 80092f8:	f7fb fc44 	bl	8004b84 <HAL_GPIO_WritePin>
 		echOutputRight = AMPLITUDE *sin((2*index*PI)/nbechperiod);
- 80092f2:	4b3a      	ldr	r3, [pc, #232]	@ (80093dc <notePlayClassic+0x18c>)
- 80092f4:	681b      	ldr	r3, [r3, #0]
- 80092f6:	005b      	lsls	r3, r3, #1
- 80092f8:	4618      	mov	r0, r3
- 80092fa:	f7f7 f8c7 	bl	800048c <__aeabi_ui2d>
- 80092fe:	a330      	add	r3, pc, #192	@ (adr r3, 80093c0 <notePlayClassic+0x170>)
- 8009300:	e9d3 2300 	ldrd	r2, r3, [r3]
- 8009304:	f7f7 f93c 	bl	8000580 <__aeabi_dmul>
- 8009308:	4602      	mov	r2, r0
- 800930a:	460b      	mov	r3, r1
- 800930c:	4614      	mov	r4, r2
- 800930e:	461d      	mov	r5, r3
- 8009310:	6938      	ldr	r0, [r7, #16]
- 8009312:	f7f7 f8bb 	bl	800048c <__aeabi_ui2d>
- 8009316:	4602      	mov	r2, r0
- 8009318:	460b      	mov	r3, r1
- 800931a:	4620      	mov	r0, r4
- 800931c:	4629      	mov	r1, r5
- 800931e:	f7f7 fa59 	bl	80007d4 <__aeabi_ddiv>
- 8009322:	4602      	mov	r2, r0
- 8009324:	460b      	mov	r3, r1
- 8009326:	ec43 2b17 	vmov	d7, r2, r3
- 800932a:	eeb0 0a47 	vmov.f32	s0, s14
- 800932e:	eef0 0a67 	vmov.f32	s1, s15
- 8009332:	f001 fe49 	bl	800afc8 <sin>
- 8009336:	ec51 0b10 	vmov	r0, r1, d0
- 800933a:	a323      	add	r3, pc, #140	@ (adr r3, 80093c8 <notePlayClassic+0x178>)
- 800933c:	e9d3 2300 	ldrd	r2, r3, [r3]
- 8009340:	f7f7 f91e 	bl	8000580 <__aeabi_dmul>
- 8009344:	4602      	mov	r2, r0
- 8009346:	460b      	mov	r3, r1
- 8009348:	4610      	mov	r0, r2
- 800934a:	4619      	mov	r1, r3
- 800934c:	f7f7 fbb2 	bl	8000ab4 <__aeabi_d2iz>
- 8009350:	4603      	mov	r3, r0
- 8009352:	b21a      	sxth	r2, r3
- 8009354:	4b23      	ldr	r3, [pc, #140]	@ (80093e4 <notePlayClassic+0x194>)
- 8009356:	801a      	strh	r2, [r3, #0]
-
+ 80092fc:	4b37      	ldr	r3, [pc, #220]	@ (80093dc <notePlayClassic+0x18c>)
+ 80092fe:	681b      	ldr	r3, [r3, #0]
+ 8009300:	005b      	lsls	r3, r3, #1
+ 8009302:	4618      	mov	r0, r3
+ 8009304:	f7f7 f8c2 	bl	800048c <__aeabi_ui2d>
+ 8009308:	a32d      	add	r3, pc, #180	@ (adr r3, 80093c0 <notePlayClassic+0x170>)
+ 800930a:	e9d3 2300 	ldrd	r2, r3, [r3]
+ 800930e:	f7f7 f937 	bl	8000580 <__aeabi_dmul>
+ 8009312:	4602      	mov	r2, r0
+ 8009314:	460b      	mov	r3, r1
+ 8009316:	4614      	mov	r4, r2
+ 8009318:	461d      	mov	r5, r3
+ 800931a:	6938      	ldr	r0, [r7, #16]
+ 800931c:	f7f7 f8b6 	bl	800048c <__aeabi_ui2d>
+ 8009320:	4602      	mov	r2, r0
+ 8009322:	460b      	mov	r3, r1
+ 8009324:	4620      	mov	r0, r4
+ 8009326:	4629      	mov	r1, r5
+ 8009328:	f7f7 fa54 	bl	80007d4 <__aeabi_ddiv>
+ 800932c:	4602      	mov	r2, r0
+ 800932e:	460b      	mov	r3, r1
+ 8009330:	ec43 2b17 	vmov	d7, r2, r3
+ 8009334:	eeb0 0a47 	vmov.f32	s0, s14
+ 8009338:	eef0 0a67 	vmov.f32	s1, s15
+ 800933c:	f001 fe44 	bl	800afc8 <sin>
+ 8009340:	ec51 0b10 	vmov	r0, r1, d0
+ 8009344:	a320      	add	r3, pc, #128	@ (adr r3, 80093c8 <notePlayClassic+0x178>)
+ 8009346:	e9d3 2300 	ldrd	r2, r3, [r3]
+ 800934a:	f7f7 f919 	bl	8000580 <__aeabi_dmul>
+ 800934e:	4602      	mov	r2, r0
+ 8009350:	460b      	mov	r3, r1
+ 8009352:	4610      	mov	r0, r2
+ 8009354:	4619      	mov	r1, r3
+ 8009356:	f7f7 fbad 	bl	8000ab4 <__aeabi_d2iz>
+ 800935a:	4603      	mov	r3, r0
+ 800935c:	b21a      	sxth	r2, r3
+ 800935e:	4b22      	ldr	r3, [pc, #136]	@ (80093e8 <notePlayClassic+0x198>)
+ 8009360:	801a      	strh	r2, [r3, #0]
+		TIME_STOP;
+ 8009362:	2200      	movs	r2, #0
+ 8009364:	2101      	movs	r1, #1
+ 8009366:	481f      	ldr	r0, [pc, #124]	@ (80093e4 <notePlayClassic+0x194>)
+ 8009368:	f7fb fc0c 	bl	8004b84 <HAL_GPIO_WritePin>
 		if (index == 1) {
- 8009358:	4b20      	ldr	r3, [pc, #128]	@ (80093dc <notePlayClassic+0x18c>)
- 800935a:	681b      	ldr	r3, [r3, #0]
- 800935c:	2b01      	cmp	r3, #1
- 800935e:	d104      	bne.n	800936a <notePlayClassic+0x11a>
+ 800936c:	4b1b      	ldr	r3, [pc, #108]	@ (80093dc <notePlayClassic+0x18c>)
+ 800936e:	681b      	ldr	r3, [r3, #0]
+ 8009370:	2b01      	cmp	r3, #1
+ 8009372:	d104      	bne.n	800937e <notePlayClassic+0x12e>
 			index =BUFFER_SIZE_INPUT - 1;
- 8009360:	4b1e      	ldr	r3, [pc, #120]	@ (80093dc <notePlayClassic+0x18c>)
- 8009362:	f640 729f 	movw	r2, #3999	@ 0xf9f
- 8009366:	601a      	str	r2, [r3, #0]
- 8009368:	e004      	b.n	8009374 <notePlayClassic+0x124>
+ 8009374:	4b19      	ldr	r3, [pc, #100]	@ (80093dc <notePlayClassic+0x18c>)
+ 8009376:	f640 729f 	movw	r2, #3999	@ 0xf9f
+ 800937a:	601a      	str	r2, [r3, #0]
+ 800937c:	e004      	b.n	8009388 <notePlayClassic+0x138>
 		}
 		else {
 			index --;
- 800936a:	4b1c      	ldr	r3, [pc, #112]	@ (80093dc <notePlayClassic+0x18c>)
- 800936c:	681b      	ldr	r3, [r3, #0]
- 800936e:	3b01      	subs	r3, #1
- 8009370:	4a1a      	ldr	r2, [pc, #104]	@ (80093dc <notePlayClassic+0x18c>)
- 8009372:	6013      	str	r3, [r2, #0]
+ 800937e:	4b17      	ldr	r3, [pc, #92]	@ (80093dc <notePlayClassic+0x18c>)
+ 8009380:	681b      	ldr	r3, [r3, #0]
+ 8009382:	3b01      	subs	r3, #1
+ 8009384:	4a15      	ldr	r2, [pc, #84]	@ (80093dc <notePlayClassic+0x18c>)
+ 8009386:	6013      	str	r3, [r2, #0]
 		}
 
-		TIME_START;
- 8009374:	2201      	movs	r2, #1
- 8009376:	2101      	movs	r1, #1
- 8009378:	481b      	ldr	r0, [pc, #108]	@ (80093e8 <notePlayClassic+0x198>)
- 800937a:	f7fb fc03 	bl	8004b84 <HAL_GPIO_WritePin>
 
 		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
- 800937e:	2364      	movs	r3, #100	@ 0x64
- 8009380:	2201      	movs	r2, #1
- 8009382:	4917      	ldr	r1, [pc, #92]	@ (80093e0 <notePlayClassic+0x190>)
- 8009384:	4819      	ldr	r0, [pc, #100]	@ (80093ec <notePlayClassic+0x19c>)
- 8009386:	f7fe f811 	bl	80073ac <HAL_SAI_Transmit>
+ 8009388:	2364      	movs	r3, #100	@ 0x64
+ 800938a:	2201      	movs	r2, #1
+ 800938c:	4914      	ldr	r1, [pc, #80]	@ (80093e0 <notePlayClassic+0x190>)
+ 800938e:	4817      	ldr	r0, [pc, #92]	@ (80093ec <notePlayClassic+0x19c>)
+ 8009390:	f7fe f80c 	bl	80073ac <HAL_SAI_Transmit>
 		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
- 800938a:	2364      	movs	r3, #100	@ 0x64
- 800938c:	2201      	movs	r2, #1
- 800938e:	4915      	ldr	r1, [pc, #84]	@ (80093e4 <notePlayClassic+0x194>)
- 8009390:	4816      	ldr	r0, [pc, #88]	@ (80093ec <notePlayClassic+0x19c>)
- 8009392:	f7fe f80b 	bl	80073ac <HAL_SAI_Transmit>
-
-		TIME_STOP;
- 8009396:	2200      	movs	r2, #0
- 8009398:	2101      	movs	r1, #1
- 800939a:	4813      	ldr	r0, [pc, #76]	@ (80093e8 <notePlayClassic+0x198>)
- 800939c:	f7fb fbf2 	bl	8004b84 <HAL_GPIO_WritePin>
+ 8009394:	2364      	movs	r3, #100	@ 0x64
+ 8009396:	2201      	movs	r2, #1
+ 8009398:	4913      	ldr	r1, [pc, #76]	@ (80093e8 <notePlayClassic+0x198>)
+ 800939a:	4814      	ldr	r0, [pc, #80]	@ (80093ec <notePlayClassic+0x19c>)
+ 800939c:	f7fe f806 	bl	80073ac <HAL_SAI_Transmit>
 	for (uint32_t index_note = 0; index_note < nbechnote; ++index_note) {
  80093a0:	697b      	ldr	r3, [r7, #20]
  80093a2:	3301      	adds	r3, #1
@@ -23361,8 +23359,8 @@ void notePlayClassic(uint32_t frequence,float duree){
  80093d8:	2000042a 	.word	0x2000042a
  80093dc:	20000160 	.word	0x20000160
  80093e0:	2000042e 	.word	0x2000042e
- 80093e4:	2000042c 	.word	0x2000042c
- 80093e8:	40020000 	.word	0x40020000
+ 80093e4:	40020000 	.word	0x40020000
+ 80093e8:	2000042c 	.word	0x2000042c
  80093ec:	20000564 	.word	0x20000564
 
 080093f0 <main>:
@@ -23385,6 +23383,7 @@ int main(void)
  8009402:	f000 f81d 	bl	8009440 <BOARD_Init>
 
 	while(1){
+
 
 
 		for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
