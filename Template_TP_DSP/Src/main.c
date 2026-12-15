@@ -241,19 +241,30 @@ void audioCreate(void){
 	uint32_t index_2 = 0;
 	initSinusTable();
 
-	tab_IIR[0] = 0;
-	tab_IIR[1] = 0.1564*AMPLITUDE;
+	//tab_IIR[0] = 0;
+	//tab_IIR[1] = 0.1564*AMPLITUDE;
 
-	for (uint32_t i = 2; i < BUFFER_SIZE_SINUS; ++i) {
+	bool tour_1 = true;
+
+	for (uint32_t i = 0; i < BUFFER_SIZE_SINUS; ++i) {
 		float classic =  AMPLITUDE * sin((2*i*PI)/nbechperiodclassic);
 
-		float  IIR ;
+		float IIR;
 		audioTable[i]=0;
 		if(i==0){
-			 tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 2]*a2 -  tab_IIR[BUFFER_SIZE_INPUT - 1]*a1;
+			if (tour_1) {
+				tab_IIR[0] = 0;
+			} else {
+				tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 2]*a2 -  tab_IIR[BUFFER_SIZE_INPUT - 1]*a1;
+			}
 		}
 		else if (i == 1) {
-			 tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 1]*a2 -  tab_IIR[0]*a1;
+			if (tour_1) {
+				tab_IIR[1] = 0.1564*AMPLITUDE;
+				tour_1 = false;
+			} else {
+				tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 1]*a2 -  tab_IIR[0]*a1;
+			}
 		}
 		else {
 			 tab_IIR[i] = - tab_IIR[i - 2]*a2 -  tab_IIR[i - 1]*a1;

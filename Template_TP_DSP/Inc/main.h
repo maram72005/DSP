@@ -55,6 +55,7 @@ extern "C" {
 
 #include "stdio.h"
 #include "math.h"
+#include "stdbool.h"
 #include "stm32746g_discovery.h"
 //#include "stm32746g_discovery_ts.h"
 #include "stm32746g_discovery_lcd.h"
