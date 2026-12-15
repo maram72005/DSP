@@ -94,12 +94,8 @@ void notePlayClassic(uint32_t frequence,float duree){
 
 	}
 
-
-
-
-
-
 }
+
 void musicPlay(struct note musique[TAILLE_MUSIQUE]){
 
 
@@ -126,24 +122,23 @@ void notePlayDDS(uint32_t frequence , float duree){
 	for (uint32_t index_note = 0; index_note < nbechnote; ++index_note) {
 
 		//for (uint32_t index_2 = 0; index_2 < BUFFER_SIZE_SINUS;index_2= index_2+saut) {
-			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
-			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
 
-			if (index_2+saut >= BUFFER_SIZE_SINUS) {
-				index_2 = 0;
-			} else {
-				index_2 =  index_2+saut;
-			}
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
 
-			echOutputLeft = sinusTable[index_2];
-			TIME_START;
-			echOutputRight =sinusTable[index_2];
-			TIME_STOP;
+		if (index_2+saut >= BUFFER_SIZE_SINUS) {
+			index_2 = 0;
+		} else {
+			index_2 =  index_2+saut;
+		}
 
-			HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
-			HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
+		echOutputLeft = sinusTable[index_2];
+		TIME_START;
+		echOutputRight = sinusTable[index_2];
+		TIME_STOP;
 
-
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
 
 		//}
 	}
@@ -151,9 +146,9 @@ void notePlayDDS(uint32_t frequence , float duree){
 
 void musicPlayDDS(struct note musique[TAILLE_MUSIQUE]){
 	for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
-			float duree = musique[index_musique].dureeNote;
-			uint32_t frequence = musique[index_musique].freqNote;
-			notePlayDDS(frequence,duree);
+		float duree = musique[index_musique].dureeNote;
+		uint32_t frequence = musique[index_musique].freqNote;
+		notePlayDDS(frequence,duree);
 	}
 }
 
@@ -176,43 +171,43 @@ void notePlayIIR(uint32_t frequence , float duree){
 
 	for (uint32_t index_note = 0; index_note < nbechnote; ++index_note) {
 
-			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
-			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
-			TIME_START;
-			if(index==0){
-				output = -bufferOutputLeft[BUFFER_SIZE_INPUT - 2]*a2 - bufferOutputLeft[BUFFER_SIZE_INPUT - 1]*a1;
-			}
-			else if (index == 1) {
-				output = -bufferOutputLeft[BUFFER_SIZE_INPUT - 1]*a2 - bufferOutputLeft[0]*a1;
-			}
-			else {
-				output = -bufferOutputLeft[index - 2]*a2 - bufferOutputLeft[index - 1]*a1;
-			}
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
+		TIME_START;
+		if(index==0){
+			output = -bufferOutputLeft[BUFFER_SIZE_INPUT - 2]*a2 - bufferOutputLeft[BUFFER_SIZE_INPUT - 1]*a1;
+		}
+		else if (index == 1) {
+			output = -bufferOutputLeft[BUFFER_SIZE_INPUT - 1]*a2 - bufferOutputLeft[0]*a1;
+		}
+		else {
+			output = -bufferOutputLeft[index - 2]*a2 - bufferOutputLeft[index - 1]*a1;
+		}
 
 
-			if(output < 0) {
-				output = output - 0.5;
-			} else {
-				output = output + 0.5;
-			}
+		if(output < 0) {
+			output = output - 0.5;
+		} else {
+			output = output + 0.5;
+		}
 
-			bufferOutputLeft[index] = output;
-			bufferOutputRight[index] = output;
+		bufferOutputLeft[index] = output;
+		bufferOutputRight[index] = output;
 
-			echOutputLeft = bufferOutputLeft[index];
-			echOutputRight = bufferOutputRight[index];
-			TIME_STOP;
+		echOutputLeft = bufferOutputLeft[index];
+		echOutputRight = bufferOutputRight[index];
+		TIME_STOP;
 
-			if (index == BUFFER_SIZE_INPUT) {
-				index =0;
-			}
-			else {
-				index++;
-			}
+		if (index == BUFFER_SIZE_INPUT) {
+			index =0;
+		}
+		else {
+			index++;
+		}
 
 
-			HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
-			HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
 
 		}
 
@@ -247,15 +242,19 @@ void audioCreate(void){
 	bool tour_1 = true;
 
 	for (uint32_t i = 0; i < BUFFER_SIZE_SINUS; ++i) {
-		float classic =  AMPLITUDE * sin((2*i*PI)/nbechperiodclassic);
 
+		// Calcul échantillon méthode classique
+		float classic =  AMPLITUDE * sin((2*i*PI)/nbechperiodclassic);
 		float IIR;
+
 		audioTable[i]=0;
-		if(i==0){
+
+		// Gestion échantillons 1 et 2 (0 et 1) filtre IIR
+		if (i==0) {
 			if (tour_1) {
 				tab_IIR[0] = 0;
 			} else {
-				tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 2]*a2 -  tab_IIR[BUFFER_SIZE_INPUT - 1]*a1;
+				tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 2]*a2 - tab_IIR[BUFFER_SIZE_INPUT - 1]*a1;
 			}
 		}
 		else if (i == 1) {
@@ -267,41 +266,32 @@ void audioCreate(void){
 			}
 		}
 		else {
-			 tab_IIR[i] = - tab_IIR[i - 2]*a2 -  tab_IIR[i - 1]*a1;
+			tab_IIR[i] = - tab_IIR[i - 2]*a2 - tab_IIR[i - 1]*a1;
 		}
 
-
+		// Arrondi
 		if(tab_IIR[i]  < 0) {
 			IIR  = tab_IIR[i]  - 0.5;
 		} else {
 			IIR  = tab_IIR[i]  + 0.5;
 		}
 
-
-
+		// Calcul échantillon méthode DDS
 		int16_t DDS = sinusTable[index_2];
 		index_2 = (index_2+ frequenceDDS) % BUFFER_SIZE_SINUS;
-		/*
-		if (index_2+ frequenceDDS >= BUFFER_SIZE_SINUS) {
-			index_2 = 0;
-		} else {
-			index_2 =  index_2+ frequenceDDS;
-		}
-		*/
-
-		//+ DDS + IIR
-
-		//classic + DDS +
-		audioTable[i] = DDS + classic +IIR ;
+		
+		// Somme des trois échantillons
+		audioTable[i] = DDS + classic + IIR ;
 
 	}
 }
+
 void audioTablePlay(void){
 
 	for (uint32_t i = 0; i < BUFFER_SIZE_SINUS; ++i) {
 		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
 		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
-		echOutputLeft =  audioTable[i];
+		echOutputLeft = audioTable[i];
 		echOutputRight = audioTable[i];
 		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
 		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
@@ -331,7 +321,6 @@ int main(void)
 	audioCreate();
 	while(1){
 
-
 		/*
 		for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
 			float duree = musique[index_musique].dureeNote;
@@ -350,10 +339,6 @@ int main(void)
 		*/
 
 		//passThrough();
-
-
-
-
 
 	}
 
