@@ -28,6 +28,7 @@ int16_t bufferOutputLeft[BUFFER_SIZE_OUTPUT] = { 0 };
 int16_t echInputLeft   = 0;
 int16_t echInputRight  = 0;
 int16_t echOutputRight = 0;
+
 int16_t echOutputLeft  = 0;
 
 uint32_t index = BUFFER_SIZE_INPUT - 1;
@@ -217,6 +218,14 @@ void notePlayIIR(uint32_t frequence , float duree){
 
 }
 
+void musicPlayIIR(struct note musique[TAILLE_MUSIQUE]){
+	for (uint32_t index_musique = 0; index_musique < TAILLE_MUSIQUE; ++index_musique) {
+			float duree = musique[index_musique].dureeNote;
+			uint32_t frequence = musique[index_musique].freqNote;
+			notePlayIIR(frequence,duree);
+	}
+}
+
 void passThrough(void){
 	/* Reception des échantillons d'entrée */
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
@@ -247,7 +256,8 @@ int main(void)
 		}*/
 		//musicPlayDDS(musique);
 		//notePlayDDS(1046,0.6);
-		notePlayIIR(494,0.5);
+		//notePlayIIR(494,0.5);
+		musicPlayIIR(musique);
 		/*
 		notePlayClassic(musique[0].freqNote, musique[0].dureeNote);
 		notePlayClassic(musique[1].freqNote, musique[1].dureeNote);
