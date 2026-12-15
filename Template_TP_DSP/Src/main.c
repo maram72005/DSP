@@ -269,16 +269,19 @@ void audioCreate(void){
 
 
 		int16_t DDS = sinusTable[index_2];
+		index_2 = (index_2+ frequenceDDS) % BUFFER_SIZE_SINUS;
+		/*
 		if (index_2+ frequenceDDS >= BUFFER_SIZE_SINUS) {
 			index_2 = 0;
 		} else {
 			index_2 =  index_2+ frequenceDDS;
 		}
+		*/
 
 		//+ DDS + IIR
 
 		//classic + DDS +
-		audioTable[i] = DDS ;
+		audioTable[i] = DDS + classic +IIR ;
 
 	}
 }
