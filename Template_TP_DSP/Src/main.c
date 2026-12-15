@@ -8,7 +8,7 @@
 #define BUFFER_SIZE_OUTPUT	4000
 #define BUFFER_SIZE_SINUS 	16000
 #define BUFFER_SIZE_AUDIO	16000
-#define AMPLITUDE			300
+#define AMPLITUDE			3000
 #define SAI_WAIT			100
 #define TIME_START			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_SET)
 #define TIME_STOP			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_RESET)
@@ -175,9 +175,10 @@ void notePlayIIR(uint32_t frequence , float duree){
 	float output = 0;
 
 	for (uint32_t index_note = 0; index_note < nbechnote; ++index_note) {
+
 			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
 			HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
-
+			TIME_START;
 			if(index==0){
 				output = -bufferOutputLeft[BUFFER_SIZE_INPUT - 2]*a2 - bufferOutputLeft[BUFFER_SIZE_INPUT - 1]*a1;
 			}
@@ -200,6 +201,7 @@ void notePlayIIR(uint32_t frequence , float duree){
 
 			echOutputLeft = bufferOutputLeft[index];
 			echOutputRight = bufferOutputRight[index];
+			TIME_STOP;
 
 			if (index == BUFFER_SIZE_INPUT) {
 				index =0;
@@ -226,6 +228,73 @@ void musicPlayIIR(struct note musique[TAILLE_MUSIQUE]){
 	}
 }
 
+void audioCreate(void){
+	uint32_t frequenceIIR = 1500;
+	uint32_t frequenceclassic = 350;
+	uint32_t nbechperiodclassic = calculNbEchPeriod(frequenceclassic);
+	uint32_t frequenceDDS = 587;
+	float  tab_IIR[BUFFER_SIZE_SINUS] = {0};
+
+	float x = (2*PI*frequenceIIR)/BUFFER_SIZE_AUDIO;
+	float a1 = - sin(2*x)/sin(x);
+	uint16_t  a2 = 1;
+	uint32_t index_2 = 0;
+	initSinusTable();
+
+	tab_IIR[0] = 0;
+	tab_IIR[1] = 0.1564*AMPLITUDE;
+
+	for (uint32_t i = 2; i < BUFFER_SIZE_SINUS; ++i) {
+		float classic =  AMPLITUDE * sin((2*i*PI)/nbechperiodclassic);
+
+		float  IIR ;
+		audioTable[i]=0;
+		if(i==0){
+			 tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 2]*a2 -  tab_IIR[BUFFER_SIZE_INPUT - 1]*a1;
+		}
+		else if (i == 1) {
+			 tab_IIR[i] = - tab_IIR[BUFFER_SIZE_INPUT - 1]*a2 -  tab_IIR[0]*a1;
+		}
+		else {
+			 tab_IIR[i] = - tab_IIR[i - 2]*a2 -  tab_IIR[i - 1]*a1;
+		}
+
+
+		if(tab_IIR[i]  < 0) {
+			IIR  = tab_IIR[i]  - 0.5;
+		} else {
+			IIR  = tab_IIR[i]  + 0.5;
+		}
+
+
+
+		int16_t DDS = sinusTable[index_2];
+		if (index_2+ frequenceDDS >= BUFFER_SIZE_SINUS) {
+			index_2 = 0;
+		} else {
+			index_2 =  index_2+ frequenceDDS;
+		}
+
+		//+ DDS + IIR
+
+		//classic + DDS +
+		audioTable[i] = DDS ;
+
+	}
+}
+void audioTablePlay(void){
+
+	for (uint32_t i = 0; i < BUFFER_SIZE_SINUS; ++i) {
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputRight,1,SAI_WAIT);	// Right
+		echOutputLeft =  audioTable[i];
+		echOutputRight = audioTable[i];
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputLeft,1,SAI_WAIT);	// Left
+		HAL_SAI_Transmit(&hsai_BlockA2,(uint8_t *)&echOutputRight,1,SAI_WAIT);	// Right
+
+	}
+}
+
 void passThrough(void){
 	/* Reception des échantillons d'entrée */
 	HAL_SAI_Receive (&hsai_BlockB2,(uint8_t *)&echInputLeft,1,SAI_WAIT);	// Left
@@ -245,6 +314,7 @@ int main(void)
 	HAL_Init();
 	BOARD_Init();
 	initSinusTable();
+	audioCreate();
 	while(1){
 
 
@@ -257,7 +327,9 @@ int main(void)
 		//musicPlayDDS(musique);
 		//notePlayDDS(1046,0.6);
 		//notePlayIIR(494,0.5);
-		musicPlayIIR(musique);
+		//musicPlayIIR(musique);
+
+		audioTablePlay();
 		/*
 		notePlayClassic(musique[0].freqNote, musique[0].dureeNote);
 		notePlayClassic(musique[1].freqNote, musique[1].dureeNote);

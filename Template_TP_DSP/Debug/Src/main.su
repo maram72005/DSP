@@ -10,6 +10,8 @@ D:/Users/user/Desktop/DSP/Template_TP_DSP/Drivers/CMSIS/Include/core_cm7.h:2123:
 ../Src/main.c:121:6:notePlayDDS	32	static
 ../Src/main.c:152:6:musicPlayDDS	32	static
 ../Src/main.c:162:6:notePlayIIR	56	static
-../Src/main.c:221:6:musicPlayIIR	32	static
-../Src/main.c:229:6:passThrough	8	static
-../Src/main.c:241:5:main	8	static
+../Src/main.c:223:6:musicPlayIIR	32	static
+../Src/main.c:231:6:audioCreate	64064	static
+../Src/main.c:285:6:audioTablePlay	16	static
+../Src/main.c:298:6:passThrough	8	static
+../Src/main.c:310:5:main	8	static
